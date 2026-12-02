@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html { background: var(--color-background); scroll-behavior: smooth; }
+body { margin:0; color:var(--color-text); background:var(--color-background); font-family:var(--font-body); line-height:1.5; }
+button, input, select { font:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:var(--focus-ring, 3px) solid var(--color-focus); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:0.01ms !important; animation-duration:0.01ms !important; } }
+@layer components { .panel { @apply rounded-[var(--radius-card)] border border-border bg-surface p-5 shadow-[var(--shadow-card)]; } .eyebrow { @apply text-xs font-bold uppercase tracking-[0.16em] text-primary; } .btn-primary { @apply min-h-12 rounded-[var(--radius-control)] bg-primary px-4 py-3 font-semibold text-onPrimary transition; } .btn-primary:hover { filter: brightness(.92); } .btn-secondary { @apply min-h-12 rounded-[var(--radius-control)] border border-primary bg-transparent px-4 py-3 font-semibold text-primary transition hover:bg-surfaceMuted; } .icon-button { @apply grid min-h-11 min-w-11 place-items-center rounded-full text-textMuted transition hover:bg-surfaceMuted; } .field { @apply min-h-12 rounded-[var(--radius-control)] border border-border bg-surface px-4 py-3 text-text; } }
+@layer utilities { .rounded-xl { border-radius: var(--radius-control); } .rounded-2xl, .rounded-3xl { border-radius: var(--radius-card); } }
